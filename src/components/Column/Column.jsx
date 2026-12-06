@@ -7,10 +7,10 @@ export default function Column({ title, cards = [] }) {
         <p>{title}</p>
       </div>
       <div className="cards">
-        {cards.map((card, index) => (
+        {cards.map((card) => (
           <Card
-            key={index}
-            category={card.category}
+            key={card.id}
+            topic={card.topic}
             title={card.title}
             date={card.date}
           />
