@@ -1,20 +1,17 @@
 export default function Card({
-  category = "_orange",
+  topic = "Web Design",
   title = "Название задачи",
   date = "30.10.23",
 }) {
+  let topicClass = "_orange"; // по умолчанию
+  if (topic === "Research") topicClass = "_green";
+  if (topic === "Copywriting") topicClass = "_purple";
   return (
     <div className="cards__item">
       <div className="cards__card card">
         <div className="card__group">
-          <div className={`card__theme ${category}`}>
-            <p className={category}>
-              {category === "_orange"
-                ? "Web Design"
-                : category === "_green"
-                  ? "Research"
-                  : "Copywriting"}
-            </p>
+          <div className={`card__theme ${topicClass}`}>
+            <p className={topicClass}>{topic}</p>
           </div>
           <a href="#popBrowse" target="_self">
             <div className="card__btn">
