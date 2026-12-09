@@ -2,28 +2,31 @@ import Column from "../Column/Column";
 import { cardList } from "../../data";
 import { useState, useEffect } from "react";
 
+import {
+  MainWrapper,
+  MainBlock,
+  MainContent,
+  LoadingText,
+} from "./Main.styled";
+
 export default function Main() {
   const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 1500);
-
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <main className="main">
+    <MainWrapper>
       <div className="container">
         {isLoading ? (
-          <p
-            style={{ textAlign: "center", marginTop: "50px", fontSize: "24px" }}
-          >
-            Данные загружаются...
-          </p>
+          <LoadingText>Данные загружаются...</LoadingText>
         ) : (
-          <div className="main__block">
-            <div className="main__content">
+          <MainBlock>
+            <MainContent>
               <Column
                 title="Без статуса"
                 cards={cardList.filter((card) => card.status === "Без статуса")}
@@ -48,10 +51,10 @@ export default function Main() {
                 title="Готово"
                 cards={cardList.filter((card) => card.status === "Готово")}
               />
-            </div>
-          </div>
+            </MainContent>
+          </MainBlock>
         )}
       </div>
-    </main>
+    </MainWrapper>
   );
 }
