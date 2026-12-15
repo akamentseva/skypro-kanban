@@ -1,25 +1,60 @@
 import Column from "../Column/Column";
+import { cardList } from "../../data";
+import { useState, useEffect } from "react";
+
+import {
+  MainWrapper,
+  MainBlock,
+  MainContent,
+  LoadingText,
+} from "./Main.styled";
 
 export default function Main() {
-  const dummyCards = [
-    { category: "_orange", title: "Название задачи", date: "30.10.23" },
-    { category: "_green", title: "Название задачи", date: "30.10.23" },
-    { category: "_purple", title: "Название задачи", date: "30.10.23" },
-  ];
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <main className="main">
+    <MainWrapper>
       <div className="container">
-        <div className="main__block">
-          <div className="main__content">
-            <Column title="Без статуса" cards={dummyCards} />
-            <Column title="Нужно сделать" cards={[dummyCards[1]]} />
-            <Column title="В работе" cards={[dummyCards[0], dummyCards[2]]} />
-            <Column title="Тестирование" cards={[dummyCards[1]]} />
-            <Column title="Готово" cards={[dummyCards[0]]} />
-          </div>
-        </div>
+        {isLoading ? (
+          <LoadingText>Данные загружаются...</LoadingText>
+        ) : (
+          <MainBlock>
+            <MainContent>
+              <Column
+                title="Без статуса"
+                cards={cardList.filter((card) => card.status === "Без статуса")}
+              />
+              <Column
+                title="Нужно сделать"
+                cards={cardList.filter(
+                  (card) => card.status === "Нужно сделать",
+                )}
+              />
+              <Column
+                title="В работе"
+                cards={cardList.filter((card) => card.status === "В работе")}
+              />
+              <Column
+                title="Тестирование"
+                cards={cardList.filter(
+                  (card) => card.status === "Тестирование",
+                )}
+              />
+              <Column
+                title="Готово"
+                cards={cardList.filter((card) => card.status === "Готово")}
+              />
+            </MainContent>
+          </MainBlock>
+        )}
       </div>
-    </main>
+    </MainWrapper>
   );
 }
