@@ -1,7 +1,7 @@
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Column from "../Column/Column";
 import { cardList } from "../../data";
-import { useState, useEffect } from "react";
-
 import {
   MainWrapper,
   MainBlock,
@@ -11,11 +11,13 @@ import {
 
 export default function Main() {
   const [isLoading, setIsLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 1500);
+
     return () => clearTimeout(timer);
   }, []);
 
@@ -27,30 +29,20 @@ export default function Main() {
         ) : (
           <MainBlock>
             <MainContent>
-              <Column
-                title="Без статуса"
-                cards={cardList.filter((card) => card.status === "Без статуса")}
-              />
-              <Column
-                title="Нужно сделать"
-                cards={cardList.filter(
-                  (card) => card.status === "Нужно сделать",
-                )}
-              />
-              <Column
-                title="В работе"
-                cards={cardList.filter((card) => card.status === "В работе")}
-              />
-              <Column
-                title="Тестирование"
-                cards={cardList.filter(
-                  (card) => card.status === "Тестирование",
-                )}
-              />
-              <Column
-                title="Готово"
-                cards={cardList.filter((card) => card.status === "Готово")}
-              />
+              {[
+                "Без статуса",
+                "Нужно сделать",
+                "В работе",
+                "Тестирование",
+                "Готово",
+              ].map((status) => (
+                <Column
+                  key={status}
+                  title={status}
+                  cards={cardList.filter((card) => card.status === status)}
+                  onCardClick={(id) => navigate(`/card/${id}`)}
+                />
+              ))}
             </MainContent>
           </MainBlock>
         )}
