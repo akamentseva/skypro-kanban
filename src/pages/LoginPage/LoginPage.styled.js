@@ -11,33 +11,36 @@ export const PageContainer = styled.div`
 
 export const FormBox = styled.form`
   background: #ffffff;
-  padding: 40px 30px;
-  border-radius: 10px;
-  border: 0.7px solid #d4dbe5;
+  /* Точные размеры с макета: 368px внешняя, 248px внутренняя -> 60px по бокам */
+  width: 368px;
+  max-width: 100%;
+  padding: 50px 60px;
+  border-radius: 20px;
   box-shadow: 0px 4px 67px -12px rgba(0, 0, 0, 0.13);
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  width: 100%;
-  max-width: 370px;
+  align-items: center;
 `;
 
 export const Title = styled.h2`
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
+  line-height: 1.2;
   text-align: center;
   color: #000000;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
 `;
 
 export const Input = styled.input`
   width: 100%;
-  padding: 14px;
+  height: 35px;
+  padding: 8px 10px;
   border: 0.7px solid rgba(148, 166, 190, 0.4);
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 14px;
   outline: none;
   color: #000;
+  margin-bottom: 10px;
 
   &::placeholder {
     color: #94a6be;
@@ -49,10 +52,13 @@ export const Input = styled.input`
 `;
 
 export const Button = styled.button`
-  height: 40px;
+  width: 100%;
+  height: 39px;
+  margin-top: 4px;
+  margin-bottom: 20px;
   background-color: #565eef;
   color: #ffffff;
-  border-radius: 4px;
+  border-radius: 6px;
   border: none;
   font-size: 14px;
   font-weight: 500;
@@ -64,28 +70,33 @@ export const Button = styled.button`
   }
 `;
 
-export const FooterText = styled.p`
+export const FooterText = styled.div`
   text-align: center;
   font-size: 14px;
+  line-height: 21px;
   color: #94a6be;
 `;
 
 export const LinkButton = styled.button`
+  display: block;
+  margin: 0 auto;
   background: none;
   border: none;
-  color: #565eef;
+  padding: 0;
+  color: #94a6be;
   cursor: pointer;
   font-size: 14px;
+  line-height: 21px;
   text-decoration: underline;
-  margin-left: 5px;
 
   &:hover {
-    color: #33399b;
+    color: #565eef;
   }
 `;
 
 export const ErrorText = styled.p`
   color: #ff0000;
-  font-size: 14px;
+  font-size: 12px;
   text-align: center;
+  margin-bottom: 5px;
 `;

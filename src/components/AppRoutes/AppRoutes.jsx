@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
-import MainPage from "../../pages/MainPage/MainPage";
+import BoardLayout from "../BoardLayout/BoardLayout";
 import LoginPage from "../../pages/LoginPage/LoginPage";
 import RegisterPage from "../../pages/RegisterPage/RegisterPage";
 import CardPage from "../../pages/CardPage/CardPage";
@@ -15,44 +15,23 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route
-        path="/"
         element={
           <ProtectedRoute isAuth={isAuth}>
-            <MainPage isAuth={isAuth} setIsAuth={setIsAuth} />
+            <BoardLayout isAuth={isAuth} setIsAuth={setIsAuth} />
           </ProtectedRoute>
         }
-      />
-      <Route
-        path="/card/:id"
-        element={
-          <ProtectedRoute isAuth={isAuth}>
-            <CardPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/add-card"
-        element={
-          <ProtectedRoute isAuth={isAuth}>
-            <AddTaskPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/exit"
-        element={
-          <ProtectedRoute isAuth={isAuth}>
-            <ExitPage setIsAuth={setIsAuth} />
-          </ProtectedRoute>
-        }
-      />
+      >
+        <Route path="/" element={null} />
+        <Route path="/add-card" element={<AddTaskPage />} />
+        <Route path="/card/:id" element={<CardPage />} />
+        <Route path="/exit" element={<ExitPage setIsAuth={setIsAuth} />} />
+      </Route>
 
       <Route path="/login" element={<LoginPage setIsAuth={setIsAuth} />} />
       <Route
         path="/register"
         element={<RegisterPage setIsAuth={setIsAuth} />}
       />
-
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

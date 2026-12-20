@@ -21,8 +21,10 @@ export default function ExitPage({ setIsAuth }) {
       <ExitBox>
         <Title>Выйти из аккаунта?</Title>
         <ButtonsGroup>
-          <ConfirmButton onClick={handleExit}>Да, выйти</ConfirmButton>
-          <CancelButton onClick={() => navigate("/")}>
+          <ConfirmButton type="button" onClick={handleExit}>
+            Да, выйти
+          </ConfirmButton>
+          <CancelButton type="button" onClick={() => navigate("/")}>
             Нет, остаться
           </CancelButton>
         </ButtonsGroup>

@@ -23,13 +23,13 @@ export default function RegisterPage({ setIsAuth }) {
       <FormBox onSubmit={handleRegister}>
         <Title>Регистрация</Title>
         <Input type="text" placeholder="Имя" required />
-        <Input type="text" placeholder="Логин" required />
+        <Input type="text" placeholder="Эл. почта" required />
         <Input type="password" placeholder="Пароль" required />
         <Button type="submit">Зарегистрироваться</Button>
         <FooterText>
           Уже есть аккаунт?
           <LinkButton as={Link} to="/login">
-            Войти
+            Войдите здесь
           </LinkButton>
         </FooterText>
       </FormBox>

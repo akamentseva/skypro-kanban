@@ -22,15 +22,15 @@ export default function LoginPage({ setIsAuth }) {
   return (
     <PageContainer>
       <FormBox onSubmit={handleLogin}>
-        <Title>Вход в приложение</Title>
-        <Input type="text" placeholder="Логин" required />
+        <Title>Вход</Title>
+        <Input type="text" placeholder="Эл. почта" required />
         <Input type="password" placeholder="Пароль" required />
         <ErrorText />
         <Button type="submit">Войти</Button>
         <FooterText>
-          Нет аккаунта?
+          Нужно зарегистрироваться? <br />
           <LinkButton as={Link} to="/register">
-            Зарегистрироваться
+            Регистрируйтесь здесь
           </LinkButton>
         </FooterText>
       </FormBox>

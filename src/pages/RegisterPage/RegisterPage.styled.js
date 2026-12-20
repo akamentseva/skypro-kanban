@@ -73,7 +73,7 @@ export const FooterText = styled.p`
 export const LinkButton = styled.button`
   background: none;
   border: none;
-  color: #565eef;
+  color: #94a6be;
   cursor: pointer;
   font-size: 14px;
   text-decoration: underline;

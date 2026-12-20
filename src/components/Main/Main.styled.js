@@ -1,9 +1,9 @@
 import styled from "styled-components";
-import { theme } from "../../theme";
 
 export const MainWrapper = styled.main`
   width: 100%;
-  background-color: ${theme.colors.bgMain};
+  min-height: calc(100vh - 70px);
+  background-color: ${({ $isLoading }) => ($isLoading ? "#ffffff" : "#eaeef6")};
 `;
 
 export const MainBlock = styled.div`
@@ -21,7 +21,6 @@ export const MainBlock = styled.div`
 export const MainContent = styled.div`
   width: 100%;
   display: flex;
-
   @media screen and (max-width: 1200px) {
     display: block;
   }
@@ -31,5 +30,6 @@ export const LoadingText = styled.p`
   text-align: center;
   margin-top: 50px;
   font-size: 24px;
-  color: ${theme.colors.textGray};
+  color: #94a6be;
+  background: transparent;
 `;
