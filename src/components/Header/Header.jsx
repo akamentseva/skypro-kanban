@@ -1,5 +1,6 @@
-import PopUser from "../PopUser/PopUser";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import PopUser from "../PopUser/PopUser";
 import {
   HeaderWrapper,
   HeaderBlock,
@@ -7,37 +8,57 @@ import {
   HeaderBtnMainNew,
   HeaderUser,
 } from "./Header.styled";
-export default function Header() {
+
+export default function Header({ isAuth }) {
   const [isPopUserOpen, setIsPopUserOpen] = useState(false);
+  const navigate = useNavigate();
+
   return (
     <HeaderWrapper>
       <div className="container">
         <HeaderBlock>
           <div className="header__logo _show _light">
-            <a href="" target="_self">
-              <img src="images/logo.png" alt="logo" />
-            </a>
-          </div>
-          <div className="header__logo _dark">
-            <a href="" target="_self">
-              <img src="images/logo_dark.png" alt="logo" />
-            </a>
-          </div>
-          <HeaderNav>
-            <HeaderBtnMainNew id="btnMainNew">
-              <a href="#popNewCard">Создать новую задачу</a>
-            </HeaderBtnMainNew>
-            <HeaderUser
-              href="#user-set-target"
-              className="header__user _hover02"
+            <a
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
-                setIsPopUserOpen(!isPopUserOpen);
+                navigate("/");
               }}
             >
-              Ivan Ivanov
-            </HeaderUser>
-            {isPopUserOpen && <PopUser />}
+              <img src="/images/logo.png" alt="logo" />
+            </a>
+          </div>
+
+          <HeaderNav>
+            {isAuth ? (
+              <>
+                <HeaderBtnMainNew
+                  type="button"
+                  onClick={() => navigate("/add-card")}
+                >
+                  Создать новую задачу
+                </HeaderBtnMainNew>
+
+                <HeaderUser
+                  href="#user-set-target"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setIsPopUserOpen(!isPopUserOpen);
+                  }}
+                >
+                  Ivan Ivanov
+                </HeaderUser>
+
+                <PopUser isOpen={isPopUserOpen} />
+              </>
+            ) : (
+              <HeaderBtnMainNew
+                type="button"
+                onClick={() => navigate("/login")}
+              >
+                Войти
+              </HeaderBtnMainNew>
+            )}
           </HeaderNav>
         </HeaderBlock>
       </div>

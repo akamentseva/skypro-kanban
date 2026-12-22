@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import {
   PopUserContainer,
   UserName,
@@ -8,6 +9,8 @@ import {
 } from "./PopUser.styled";
 
 export default function PopUser({ isOpen }) {
+  const navigate = useNavigate();
+
   return (
     <PopUserContainer $isOpen={isOpen}>
       <UserName>Ivan Ivanov</UserName>
@@ -18,8 +21,8 @@ export default function PopUser({ isOpen }) {
         <ThemeCheckbox />
       </ThemeToggle>
 
-      <ExitButton type="button">
-        <a href="#popExit">Выйти</a>
+      <ExitButton type="button" onClick={() => navigate("/exit")}>
+        Выйти
       </ExitButton>
     </PopUserContainer>
   );
