@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
 import BoardLayout from "../BoardLayout/BoardLayout";
@@ -10,7 +10,20 @@ import ExitPage from "../../pages/ExitPage/ExitPage";
 import NotFoundPage from "../../pages/NotFoundPage/NotFoundPage";
 
 export default function AppRoutes() {
-  const [isAuth, setIsAuth] = useState(false);
+  const [isAuth, setIsAuth] = useState(() => {
+    try {
+      const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+      return Boolean(userInfo?.token);
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (!isAuth) {
+      localStorage.removeItem("userInfo");
+    }
+  }, [isAuth]);
 
   return (
     <Routes>

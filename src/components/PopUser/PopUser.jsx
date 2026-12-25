@@ -8,13 +8,17 @@ import {
   ExitButton,
 } from "./PopUser.styled";
 
-export default function PopUser({ isOpen }) {
+export default function PopUser({
+  isOpen,
+  userName = "Пользователь",
+  userEmail = "",
+}) {
   const navigate = useNavigate();
 
   return (
     <PopUserContainer $isOpen={isOpen}>
-      <UserName>Ivan Ivanov</UserName>
-      <UserMail>ivan.ivanov@gmail.com</UserMail>
+      <UserName>{userName}</UserName>
+      <UserMail>{userEmail}</UserMail>
 
       <ThemeToggle>
         <p>Темная тема</p>

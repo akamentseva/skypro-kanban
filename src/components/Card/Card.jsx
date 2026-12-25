@@ -10,10 +10,17 @@ import {
 } from "./Card.styled";
 
 export default function Card({
+  id,
   topic = "Web Design",
   title = "Название задачи",
   date = "30.10.23",
+  onCardClick,
 }) {
+  const openCard = (e) => {
+    e.preventDefault();
+    if (onCardClick && id) onCardClick(id);
+  };
+
   return (
     <CardItem>
       <CardContainer>
@@ -21,16 +28,25 @@ export default function Card({
           <CardTheme $topic={topic}>
             <p>{topic}</p>
           </CardTheme>
-          <a href="#popBrowse" target="_self">
+          <button
+            type="button"
+            onClick={openCard}
+            style={{
+              border: "none",
+              background: "transparent",
+              padding: 0,
+              cursor: "pointer",
+            }}
+          >
             <CardBtn>
               <div></div>
               <div></div>
               <div></div>
             </CardBtn>
-          </a>
+          </button>
         </CardGroup>
         <CardContent>
-          <a href="" target="_blank">
+          <a href={`/card/${id || ""}`} onClick={openCard}>
             <CardTitle>{title}</CardTitle>
           </a>
           <CardDate>
