@@ -698,6 +698,7 @@ body {
   }
   .pop-new-card__wrap {
     display: block;
+    gap: 21px;
   }
   .calendar {
     max-width: 340px;

@@ -12,6 +12,7 @@ export default function ExitPage({ setIsAuth }) {
   const navigate = useNavigate();
 
   const handleExit = () => {
+    localStorage.removeItem("userInfo");
     setIsAuth(false);
     navigate("/login");
   };

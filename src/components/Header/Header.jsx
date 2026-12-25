@@ -12,6 +12,9 @@ import {
 export default function Header({ isAuth }) {
   const [isPopUserOpen, setIsPopUserOpen] = useState(false);
   const navigate = useNavigate();
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  const userName = userInfo?.name || userInfo?.login || "Пользователь";
+  const userEmail = userInfo?.login || "";
 
   return (
     <HeaderWrapper>
@@ -46,10 +49,14 @@ export default function Header({ isAuth }) {
                     setIsPopUserOpen(!isPopUserOpen);
                   }}
                 >
-                  Ivan Ivanov
+                  {userName}
                 </HeaderUser>
 
-                <PopUser isOpen={isPopUserOpen} />
+                <PopUser
+                  isOpen={isPopUserOpen}
+                  userName={userName}
+                  userEmail={userEmail}
+                />
               </>
             ) : (
               <HeaderBtnMainNew

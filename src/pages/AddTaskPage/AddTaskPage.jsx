@@ -1,7 +1,71 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Calendar from "../../components/Calendar/Calendar";
+import { postTask } from "../../services/tasks";
+
+const topics = [
+  { name: "Web Design", color: "_orange" },
+  { name: "Research", color: "_green" },
+  { name: "Copywriting", color: "_purple" },
+];
+
+const formatIsoToShort = (iso) => {
+  const d = new Date(iso);
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yy = String(d.getFullYear()).slice(-2);
+  return `${dd}.${mm}.${yy}`;
+};
 
 export default function AddTaskPage() {
   const navigate = useNavigate();
+
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [topic, setTopic] = useState("Web Design");
+  const [date, setDate] = useState("08.09.23");
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    setError("");
+
+    if (title.trim().length < 3) {
+      setError("Название задачи должно быть не менее 3 символов");
+      return;
+    }
+    if (description.trim().length < 3) {
+      setError("Описание задачи должно быть не менее 3 символов");
+      return;
+    }
+
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+    const token = userInfo?.token;
+
+    if (!token) {
+      setError("Нет авторизации");
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      await postTask({
+        token,
+        task: {
+          title: title.trim(),
+          description: description.trim(),
+          topic,
+          status: "Без статуса",
+          date,
+        },
+      });
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div
@@ -35,10 +99,9 @@ export default function AddTaskPage() {
               <form
                 className="pop-new-card__form form-new"
                 id="formNewCard"
-                style={{ maxWidth: "100%" }}
                 onSubmit={(e) => {
                   e.preventDefault();
-                  navigate("/");
+                  handleSubmit();
                 }}
               >
                 <div className="form-new__block">
@@ -48,9 +111,10 @@ export default function AddTaskPage() {
                   <input
                     className="form-new__input"
                     type="text"
-                    name="name"
                     id="formTitle"
                     placeholder="Введите название задачи..."
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
                     autoFocus
                   />
                 </div>
@@ -61,37 +125,50 @@ export default function AddTaskPage() {
                   </label>
                   <textarea
                     className="form-new__area"
-                    name="text"
                     id="textArea"
-                    style={{ maxWidth: "100%" }}
                     placeholder="Введите описание задачи..."
-                  ></textarea>
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                  />
                 </div>
               </form>
+
+              <Calendar
+                selectedDate={date}
+                onChange={(iso) => setDate(formatIsoToShort(iso))}
+              />
             </div>
 
             <div className="pop-new-card__categories categories">
               <p className="categories__p subttl">Категория</p>
               <div className="categories__themes">
-                <div className="categories__theme _orange _active-category">
-                  <p className="_orange">Web Design</p>
-                </div>
-                <div className="categories__theme _green">
-                  <p className="_green">Research</p>
-                </div>
-                <div className="categories__theme _purple">
-                  <p className="_purple">Copywriting</p>
-                </div>
+                {topics.map((item) => (
+                  <div
+                    key={item.name}
+                    onClick={() => setTopic(item.name)}
+                    style={{ cursor: "pointer" }}
+                    className={`categories__theme ${item.color} ${
+                      topic === item.name ? "_active-category" : ""
+                    }`}
+                  >
+                    <p className={item.color}>{item.name}</p>
+                  </div>
+                ))}
               </div>
             </div>
+
+            {error && (
+              <p style={{ color: "red", marginBottom: "10px" }}>{error}</p>
+            )}
 
             <button
               className="form-new__create _hover01"
               id="btnCreate"
               type="button"
-              onClick={() => navigate("/")}
+              disabled={isSubmitting}
+              onClick={handleSubmit}
             >
-              Создать задачу
+              {isSubmitting ? "Создание..." : "Создать задачу"}
             </button>
           </div>
         </div>

@@ -79,3 +79,10 @@ export const LinkButton = styled.button`
   text-decoration: underline;
   margin-left: 5px;
 `;
+
+export const ErrorText = styled.p`
+  color: #ff0000;
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 5px;
+`;
